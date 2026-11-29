@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>PESRP LMS Training Support Portal — Learn with Tanveer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f0f4f3;
+      --card-surface: rgba(255, 255, 255, 0.96);
+      --shadow-card: 0 14px 34px -10px rgba(6, 78, 59, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      --shadow-glow: 0 12px 28px -6px rgba(16, 185, 129, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(6, 95, 70, 0.12), transparent 40%),
+        linear-gradient(180deg, #e8f1ee 0%, #f4f7f6 45%, #eef3f2 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      line-height: 1.5;
+    }
+
+    /* Top Executive Header */
+    .hero-header {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(16, 185, 129, 0.22), transparent 40%),
+        linear-gradient(135deg, #022c22 0%, #064e3b 52%, #047857 100%);
+      color: #ffffff;
+      padding: 22px 16px 34px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 18px 40px -12px rgba(2, 44, 34, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.08) 0%, transparent 45%, rgba(255,255,255,0.04) 100%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .brand-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #a7f3d0;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .nav-pills {
+      display: flex;
+      background: rgba(2, 44, 34, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px;
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      gap: 4px;
+    }
+
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: #d1fae5;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+      color: var(--emerald-950);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ecfdf5;
+      backdrop-filter: blur(8px);
+    }
+
+    .glass-badge.gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.18));
+      border-color: rgba(252, 211, 77, 0.45);
+      color: #fef3c7;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+      display: inline-block;
+    }
+
+    /* High-Graphics Cards */
+    .main-wrap {
+      margin-top: -18px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .gfx-card {
+      background: var(--card-surface);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gfx-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #10b981, #059669, #34d399);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald-700), var(--emerald-900));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(6, 78, 59, 0.28);
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .step-desc {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* Fintech Metallic Payment Account Cards */
+    .account-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .fintech-card {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(52, 211, 153, 0.28), transparent 45%),
+        linear-gradient(145deg, #064e3b 0%, #022c22 65%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 12px 26px -8px rgba(2, 44, 34, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fintech-card::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .fintech-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bank-chip {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .copy-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .copy-pill:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .acc-number {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ecfdf5;
+      margin: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .acc-holder {
+      font-size: 0.8rem;
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 13px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--slate-200);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      transition: all 0.18s ease;
+    }
+
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--emerald-600);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Module Selection Cards */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mod-card {
+      border: 1.5px solid var(--slate-200);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 15px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .mod-card.selected {
+      border-color: var(--emerald-600);
+      background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+      box-shadow: 0 8px 18px -6px rgba(16, 185, 129, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .mod-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--slate-800);
+    }
+
+    .mod-card.selected .mod-name {
+      color: var(--emerald-950);
+    }
+
+    .mod-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--slate-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: #ffffff;
+    }
+
+    .mod-card.selected .mod-check {
+      border-color: var(--emerald-600);
+      background: var(--emerald-600);
+    }
+
+    .pkg-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.5px dashed var(--emerald-600);
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: all 0.18s ease;
+    }
+
+    .pkg-btn:hover {
+      background: var(--emerald-100);
+    }
+
+    /* High-Graphics Fee Summary Card */
+    .fee-banner {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(52, 211, 153, 0.25), transparent 50%),
+        linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 10px 24px -8px rgba(2, 44, 34, 0.45);
+    }
+
+    .fee-amount {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    /* Upload Box */
+    .upload-zone {
+      border: 2px dashed var(--emerald-500);
+      background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .upload-zone:hover {
+      background: #d1fae5;
+    }
+
+    .preview-img {
+      max-height: 180px;
+      border-radius: 12px;
+      margin-top: 12px;
+      border: 2px solid var(--emerald-500);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    /* Primary CTA Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #059669 0%, #047857 50%, #064e3b 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px -6px rgba(5, 150, 105, 0.45);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.45);
+    }
+
+    /* KPI & Admin Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--emerald-500), var(--emerald-700));
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin-top: 4px;
+    }
+
+    .teacher-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--emerald-600);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .badge-paid {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .mini-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: #ffffff;
+      color: var(--slate-800);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.emerald {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+      color: #ffffff;
+    }
+
+    .mini-btn.danger {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #022c22;
+      color: #ecfdf5;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+      z-index: 999;
+      display: none;
+      max-width: 92%;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Important Notice Modal */
+    .notice-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1200;
+      animation: fadeInNotice 0.25s ease;
+    }
+
+    @keyframes fadeInNotice {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .notice-modal {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px 20px;
+      box-shadow: 0 24px 50px -12px rgba(2, 44, 34, 0.55);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notice-modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #f59e0b, #d97706, #059669);
+    }
+
+    .notice-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1.5px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Full-Screen Receipt Viewer Modal */
+    .receipt-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1300;
+    }
+
+    .receipt-modal-box {
+      background: #ffffff;
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .receipt-modal-box img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 14px;
+      border: 1.5px solid var(--slate-200);
+      object-fit: contain;
+      margin: 12px 0;
+    }
+
+    .teacher-receipt-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .teacher-receipt-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1.5px solid var(--emerald-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen Payment Screenshot Viewer Modal -->
+  <div id="receiptViewerModal" class="receipt-modal-overlay hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) closeReceiptModal()">
+    <div class="receipt-modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <strong id="receiptViewerTitle" style="font-size:0.95rem; color:var(--emerald-900);">Payment Screenshot</strong>
+        <button type="button" class="mini-btn danger" onclick="closeReceiptModal()">✕ Close</button>
+      </div>
+      <img id="receiptViewerImg" src="" alt="Full Payment Screenshot" />
+      <button type="button" class="btn-primary" style="padding:11px;" onclick="closeReceiptModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- Important Advance Payment Notice Popup -->
+  <div id="importantNoticeModal" class="notice-overlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="notice-modal">
+      <div class="notice-icon">⚠️</div>
+      <div style="display:inline-block; background:#fef3c7; color:#92400e; font-size:0.72rem; font-weight:800; padding:4px 12px; border-radius:999px; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:8px;">
+        Important Notice • ضروری ہدایت
+      </div>
+      <h2 id="noticeTitle" style="font-size:1.22rem; font-weight:800; color:var(--slate-900); margin-bottom:10px;">
+        All Payments Must Be Paid in Advance
+      </h2>
+      <p style="font-size:0.88rem; color:var(--slate-700); line-height:1.6; margin-bottom:10px;">
+        Respected Teachers! <strong>PESRP LMS Training Support</strong> ke tamam modules ki registration ke liye <strong>100% Advance Payment</strong> lazmi hai.
+      </p>
+      <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:14px; padding:11px 13px; font-size:0.8rem; color:var(--emerald-900); font-weight:700; margin-bottom:16px; text-align:left;">
+        ✅ Step 1: Pehle diye gaye JazzCash / Bank account par fee send karein.<br/>
+        ✅ Step 2: Transaction ID (TID) aur payment screenshot form mein attach karein.
+      </div>
+      <button type="button" class="btn-primary" onclick="closeImportantNotice()">
+        ✓ I Understand & Continue to Form
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Executive Hero Header -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand-block">
+          <div class="brand-emblem">🎓</div>
+          <div>
+            <div class="brand-title">PESRP LMS Training Support</div>
+            <div class="brand-sub">Learn with Tanveer (@learnwithtanveer36)</div>
+          </div>
+        </div>
+        <nav class="nav-pills" aria-label="Portal Mode">
+          <button type="button" id="tabClientBtn" class="nav-pill active" onclick="switchView('client')">Client Form</button>
+          <button type="button" id="tabAdminBtn" class="nav-pill" onclick="switchView('admin')">Admin Dashboard</button>
+        </nav>
+      </div>
+
+      <div class="hero-badges">
+        <span class="glass-badge"><span class="live-dot"></span> <span id="syncStatusText">Live Sync Active</span></span>
+        <span class="glass-badge gold">⚡ Advance Payment Required</span>
+        <span class="glass-badge">📞 Support: 0304-7818536</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+
+    <!-- ==================== CLIENT REGISTRATION VIEW ==================== -->
+    <section id="clientView">
+
+      <!-- Step 1: Payment Accounts -->
+      <div class="gfx-card">
+        <div class="step-header">
+          <div class="step-badge">1</div>
+          <div>
+            <div class="step-title">Advance Fee Payment Accounts</div>
+            <div class="step-desc">Send your fee first & copy account details below</div>
+          </div>
+        </div>
+        <div id="clientPaymentCards" class="account-grid"></div>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registrationForm" onsubmit="handleFormSubmit(event)">
+
+        <!-- Step 2: Teacher Profile -->
+        <div class="gfx-card">
+          <div class="step-header">
+            <div class="step-badge">2</div>
+            <div>
+              <div class="step-title">Teacher Information</div>
+              <div class="step-desc">Enter your name, WhatsApp number & District</div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="teacherName">Teacher Full Name *</label>
+              <input class="field-input" type="text" id="teacherName" required placeholder="e.g. Muhammad Aamir" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="teacherWhatsapp">WhatsApp Number *</label>
+              <input class="field-input" type="tel" id="teacherWhatsapp" required placeholder="03XXXXXXXXX" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="teacherDistrict">District *</label>
+              <input class="field-input" type="text" id="teacherDistrict" required placeholder="e.g. Layyah" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: LMS Credentials -->
+        <div class="gfx-card">
+          <div class="step-header">
+            <div class="step-badge">3</div>
+            <div>
+              <div class="step-title">PESRP LMS Login Credentials</div>
+              <div class="step-desc">Used strictly to complete your selected LMS modules</div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="lmsUsername">LMS Username / CNIC *</label>
+              <input class="field-input" type="text" id="lmsUsername" required placeholder="Enter LMS Username" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="lmsPassword">LMS Password *</label>
+              <div class="pass-wrap">
+                <input class="field-input" type="password" id="lmsPassword" required placeholder="Enter LMS Password" />
+                <button type="button" class="pass-toggle" onclick="toggleInputVisibility('lmsPassword', this)">Show</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Module Selection -->
+        <div class="gfx-card">
+          <div class="step-header">
+            <div class="step-badge">4</div>
+            <div>
+              <div class="step-title">Select Modules & Package</div>
+              <div class="step-desc" id="rateCaptionText">Rs. 200 per module • Complete 5-Module Package: Rs. 700</div>
+            </div>
+          </div>
+
+          <button type="button" class="pkg-btn" onclick="selectAllModules()">
+            ✨ Select Complete Package (All 5 Modules — Discounted Rate)
+          </button>
+
+          <div class="modules-grid" id="modulesContainer"></div>
+
+          <div class="fee-banner">
+            <div>
+              <div style="font-size: 0.78rem; color: #a7f3d0; font-weight: 700;">Total Payable Advance Fee</div>
+              <div style="font-size: 0.8rem; color: #ecfdf5;" id="selectedCountLabel">0 Modules Selected</div>
+            </div>
+            <div class="fee-amount" id="calculatedFeeDisplay">Rs. 0</div>
+          </div>
+        </div>
+
+        <!-- Step 5: Payment Proof -->
+        <div class="gfx-card">
+          <div class="step-header">
+            <div class="step-badge">5</div>
+            <div>
+              <div class="step-title">Advance Payment Verification</div>
+              <div class="step-desc">Enter TID & upload payment screenshot</div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 14px;">
+            <div class="field-group">
+              <label class="field-label" for="paymentMethodSelect">Payment Method Used *</label>
+              <select class="field-select" id="paymentMethodSelect" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="transactionId">Transaction ID (TID) *</label>
+              <input class="field-input" type="text" id="transactionId" required placeholder="e.g. 677888" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="paidAmountInput">Advance Amount Paid (Rs.) *</label>
+              <input class="field-input" type="number" id="paidAmountInput" required min="1" placeholder="e.g. 700" />
+            </div>
+          </div>
+
+          <div class="upload-zone" onclick="document.getElementById('receiptFile').click()">
+            <div style="font-size: 1.5rem;">📸</div>
+            <div style="font-weight: 800; color: var(--emerald-900); font-size: 0.9rem;">Tap to Upload Payment Screenshot *</div>
+            <div style="font-size: 0.75rem; color: var(--slate-600); margin-top: 2px;">JPG, PNG or WebP receipt image</div>
+            <input type="file" id="receiptFile" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" />
+            <img id="receiptPreview" class="preview-img hidden" alt="Payment Receipt Preview" />
+          </div>
+        </div>
+
+        <button type="submit" id="submitFormBtn" class="btn-primary">
+          🚀 Submit Registration & Send on WhatsApp
+        </button>
+      </form>
+
+      <!-- Post-Submission Confirmation Card -->
+      <div id="confirmationCard" class="gfx-card hidden" style="margin-top: 16px;">
+        <div style="text-align: center; padding: 8px 0 14px;">
+          <div style="font-size: 2.4rem;">✅</div>
+          <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--emerald-900); margin-top: 4px;">
+            Registration Submitted Successfully!
+          </h2>
+          <p style="font-size: 0.84rem; color: var(--slate-600); margin-top: 4px;">
+            Your Registration ID is <strong id="confirmedRegId" style="color: var(--emerald-800);">LWT-0000</strong>. Please share your summary & payment screenshot on WhatsApp with Tanveer Amjad.
+          </p>
+        </div>
+
+        <a id="whatsappShareLink" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
+          💬 Send Details & Screenshot on WhatsApp
+        </a>
+
+        <button type="button" class="mini-btn" style="width: 100%; margin-top: 10px; padding: 11px;" onclick="resetClientForm()">
+          + Submit Another Registration
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section id="adminView" class="hidden">
+
+      <!-- Encrypted Login Gate (No Quick Login) -->
+      <div id="adminLockBox" class="gfx-card">
+        <div class="step-header">
+          <div class="step-badge">🔐</div>
+          <div>
+            <div class="step-title">Admin Security Verification</div>
+            <div class="step-desc">Enter your encrypted Admin Password to access records</div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom: 14px;">
+          <label class="field-label" for="adminPasswordInput">Admin Password</label>
+          <div class="pass-wrap">
+            <input class="field-input" type="password" id="adminPasswordInput" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+            <button type="button" class="pass-toggle" onclick="toggleInputVisibility('adminPasswordInput', this)">Show</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="unlockAdmin()">
+          🔓 Unlock Admin Dashboard
+        </button>
+      </div>
+
+      <!-- Unlocked Admin Panel -->
+      <div id="adminPanel" class="hidden">
+
+        <!-- KPI Stats -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Teachers</div>
+            <div class="kpi-val" id="kpiTotalTeachers">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Collected</div>
+            <div class="kpi-val" id="kpiTotalCollected">Rs. 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Balance</div>
+            <div class="kpi-val" id="kpiTotalPending">Rs. 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Completed Cases</div>
+            <div class="kpi-val" id="kpiCompletedCases">0</div>
+          </div>
+        </div>
+
+        <!-- Live Rates & Google Sheet Sync -->
+        <div class="gfx-card">
+          <div class="step-header">
+            <div class="step-badge">⚙️</div>
+            <div>
+              <div class="step-title">Live Fee Rates & Cloud Sync</div>
+              <div class="step-desc">Changes sync automatically to all teachers via Google Sheets</div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="field-group">
+              <label class="field-label" for="adminModuleFee">Single Module Fee (Rs.)</label>
+              <input class="field-input" type="number" id="adminModuleFee" min="1" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adminPackageFee">5-Module Package Fee (Rs.)</label>
+              <input class="field-input" type="number" id="adminPackageFee" min="1" />
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="mini-btn emerald" onclick="saveLiveSettings()">💾 Save & Sync Live Rates</button>
+            <button type="button" class="mini-btn" onclick="syncFromCloud(true)">↻ Sync Records From Sheet</button>
+            <button type="button" class="mini-btn" onclick="exportCsv()">📥 Export CSV</button>
+            <button type="button" class="mini-btn danger" onclick="lockAdmin()">🔒 Lock</button>
+          </div>
+        </div>
+
+        <!-- Manage Payment Accounts (With Bank Name) -->
+        <div class="gfx-card">
+          <div class="step-header">
+            <div class="step-badge">🏦</div>
+            <div>
+              <div class="step-title">Manage Payment Accounts</div>
+              <div class="step-desc">Add JazzCash, Easypaisa, HBL, BOP, Meezan, etc.</div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 10px;">
+            <div class="field-group">
+              <label class="field-label" for="newBankName">Bank / Wallet Name *</label>
+              <input class="field-input" type="text" id="newBankName" placeholder="e.g. HBL, BOP, Meezan, Easypaisa" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="newAccountTitle">Account Title *</label>
+              <input class="field-input" type="text" id="newAccountTitle" placeholder="e.g. Tanveer Amjad" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="newAccountNumber">Account / IBAN / Mobile No *</label>
+              <input class="field-input" type="text" id="newAccountNumber" placeholder="e.g. 03047818536" />
+            </div>
+          </div>
+
+          <button type="button" class="mini-btn emerald" style="margin-bottom: 14px;" onclick="addPaymentAccount()">
+            + Add & Sync Payment Account
+          </button>
+
+          <div id="adminPaymentList"></div>
+        </div>
+
+        <!-- Teacher Registrations List -->
+        <div class="gfx-card">
+          <div class="step-header">
+            <div class="step-badge">📋</div>
+            <div>
+              <div class="step-title">Registered Teachers & Progress</div>
+              <div class="step-desc">Track module completion, send certificates & verify payments</div>
+            </div>
+          </div>
+
+          <input class="field-input" type="search" id="searchTeacherInput" placeholder="Search by Name, ID (LWT-...), District, or WhatsApp..." oninput="renderAdminTeachers()" style="margin-bottom: 14px;" />
+
+          <div id="adminTeachersContainer"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <footer style="text-align: center; padding: 18px 14px 8px; color: var(--slate-600); font-size: 0.8rem; font-weight: 700;">
+    <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.88); border: 1px solid var(--slate-200); padding: 8px 16px; border-radius: 999px; box-shadow: 0 6px 18px -6px rgba(6, 78, 59, 0.14);">
+      <span>💻 Developed by</span>
+      <span style="color: var(--emerald-800); font-weight: 800; letter-spacing: 0.02em;">TANVEER AMJAD PST</span>
+    </div>
+  </footer>
+
+  <script>
+    // Embedded Live Google Apps Script Web App URL
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzz8NmG14N7wOGRS81r3w71yaDjilU9XN1gyOuUTUaGX_F3NdD8qP_xvbB8IYxkEeuM/exec';
+    const ADMIN_WHATSAPP = '923047818536';
+    const ADMIN_PASSWORD_EXPECTED = 'Layyah@11221122';
+    const STORAGE_KEY = 'pesrp_lms_portal_v3';
+
+    let state = {
+      moduleFee: 200,
+      packageFee: 700,
+      paymentMethods: [
+        { id: 'pm_1', bankName: 'JazzCash', title: 'Tanveer Amjad', number: '03047818536', enabled: true }
+      ],
+      selectedModules: [],
+      receiptDataUrl: '',
+      registrations: [],
+      deletedIds: [],
+      adminUnlocked: false
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.moduleFee) state.moduleFee = Number(parsed.moduleFee);
+          if (parsed.packageFee) state.packageFee = Number(parsed.packageFee);
+          if (Array.isArray(parsed.paymentMethods) && parsed.paymentMethods.length) {
+            state.paymentMethods = parsed.paymentMethods;
+          }
+          if (Array.isArray(parsed.deletedIds)) {
+            state.deletedIds = parsed.deletedIds;
+          }
+          if (Array.isArray(parsed.registrations)) {
+            state.registrations = parsed.registrations.filter(r => !state.deletedIds.includes(r.id));
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          moduleFee: state.moduleFee,
+          packageFee: state.packageFee,
+          paymentMethods: state.paymentMethods,
+          registrations: state.registrations,
+          deletedIds: state.deletedIds
+        }));
+      } catch (e) {}
+    }
+
+    function switchView(view) {
+      const clientView = document.getElementById('clientView');
+      const adminView = document.getElementById('adminView');
+      const tabClient = document.getElementById('tabClientBtn');
+      const tabAdmin = document.getElementById('tabAdminBtn');
+
+      if (view === 'admin') {
+        clientView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        tabClient.classList.remove('active');
+        tabAdmin.classList.add('active');
+        if (state.adminUnlocked) {
+          document.getElementById('adminLockBox').classList.add('hidden');
+          document.getElementById('adminPanel').classList.remove('hidden');
+          renderAdminDashboard();
+        } else {
+          document.getElementById('adminLockBox').classList.remove('hidden');
+          document.getElementById('adminPanel').classList.add('hidden');
+        }
+      } else {
+        adminView.classList.add('hidden');
+        clientView.classList.remove('hidden');
+        tabAdmin.classList.remove('active');
+        tabClient.classList.add('active');
+      }
+    }
+
+    function toggleInputVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function copyText(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Copied: ' + text);
+    }
+
+    function renderClientPaymentAccounts() {
+      const container = document.getElementById('clientPaymentCards');
+      const select = document.getElementById('paymentMethodSelect');
+      if (!container || !select) return;
+
+      const activeMethods = state.paymentMethods.filter(m => m.enabled !== false);
+      container.innerHTML = activeMethods.map(m => `
+        <div class="fintech-card">
+          <div class="fintech-top">
+            <span class="bank-chip">${escapeHtml(m.bankName || 'Account')}</span>
+            <button type="button" class="copy-pill" onclick="copyText('${escapeHtml(m.number)}')">Copy No</button>
+          </div>
+          <div class="acc-number">${escapeHtml(m.number)}</div>
+          <div class="acc-holder">Title: ${escapeHtml(m.title)}</div>
+        </div>
+      `).join('');
+
+      select.innerHTML = activeMethods.map(m =>
+        `<option value="${escapeHtml(m.bankName)}">${escapeHtml(m.bankName)} — ${escapeHtml(m.title)}</option>`
+      ).join('');
+    }
+
+    function renderModulesGrid() {
+      const container = document.getElementById('modulesContainer');
+      const rateCaption = document.getElementById('rateCaptionText');
+      if (rateCaption) {
+        rateCaption.textContent = `Rs. ${state.moduleFee} per module • Complete 5-Module Package: Rs. ${state.packageFee}`;
+      }
+      if (!container) return;
+
+      const mods = ['Module 1', 'Module 2', 'Module 3', 'Module 4', 'Module 5'];
+      container.innerHTML = mods.map(mod => {
+        const isSelected = state.selectedModules.includes(mod);
+        return `
+          <div class="mod-card ${isSelected ? 'selected' : ''}" onclick="toggleModule('${mod}')">
+            <span class="mod-name">${mod}</span>
+            <span class="mod-check">${isSelected ? '✓' : ''}</span>
+          </div>
+        `;
+      }).join('');
+
+      updateFeeCalculation();
+    }
+
+    function toggleModule(mod) {
+      const idx = state.selectedModules.indexOf(mod);
+      if (idx > -1) {
+        state.selectedModules.splice(idx, 1);
+      } else {
+        state.selectedModules.push(mod);
+      }
+      state.selectedModules.sort();
+      renderModulesGrid();
+    }
+
+    function selectAllModules() {
+      state.selectedModules = ['Module 1', 'Module 2', 'Module 3', 'Module 4', 'Module 5'];
+      renderModulesGrid();
+    }
+
+    function calculateCurrentFee() {
+      const count = state.selectedModules.length;
+      if (count === 0) return 0;
+      if (count === 5) return Number(state.packageFee) || 700;
+      return count * (Number(state.moduleFee) || 200);
+    }
+
+    function updateFeeCalculation() {
+      const count = state.selectedModules.length;
+      const fee = calculateCurrentFee();
+      const countEl = document.getElementById('selectedCountLabel');
+      const feeEl = document.getElementById('calculatedFeeDisplay');
+      const paidInp = document.getElementById('paidAmountInput');
+
+      if (countEl) countEl.textContent = count === 5 ? '5 Modules (Full Package Discount)' : `${count} Module(s) Selected`;
+      if (feeEl) feeEl.textContent = `Rs. ${fee}`;
+      if (paidInp && fee > 0 && !paidInp.dataset.userEdited) {
+        paidInp.value = fee;
+      }
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgObj = new Image();
+        imgObj.onload = function() {
+          const canvas = document.createElement('canvas');
+          let width = imgObj.width;
+          let height = imgObj.height;
+          const maxW = 600;
+          if (width > maxW) {
+            height = Math.round((height * maxW) / width);
+            width = maxW;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(imgObj, 0, 0, width, height);
+
+          let quality = 0.65;
+          let compressed = canvas.toDataURL('image/jpeg', quality);
+          // Ensure compressed image fits cleanly inside a single Google Sheets cell (< 42,000 chars)
+          while (compressed.length > 42000 && quality > 0.25) {
+            quality -= 0.1;
+            compressed = canvas.toDataURL('image/jpeg', quality);
+          }
+          if (compressed.length > 42000) {
+            const scale = 0.7;
+            canvas.width = Math.round(width * scale);
+            canvas.height = Math.round(height * scale);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+            compressed = canvas.toDataURL('image/jpeg', 0.5);
+          }
+
+          state.receiptDataUrl = compressed;
+          const img = document.getElementById('receiptPreview');
+          if (img) {
+            img.src = state.receiptDataUrl;
+            img.classList.remove('hidden');
+          }
+          showToast('Payment screenshot compressed & ready!');
+        };
+        imgObj.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      if (state.selectedModules.length === 0) {
+        showToast('Please select at least 1 module.');
+        return;
+      }
+
+      const name = document.getElementById('teacherName').value.trim();
+      const whatsapp = document.getElementById('teacherWhatsapp').value.trim();
+      const district = document.getElementById('teacherDistrict').value.trim();
+      const lmsUser = document.getElementById('lmsUsername').value.trim();
+      const lmsPass = document.getElementById('lmsPassword').value.trim();
+      const paymentMethod = document.getElementById('paymentMethodSelect').value;
+      const txId = document.getElementById('transactionId').value.trim();
+      const paidAmount = Number(document.getElementById('paidAmountInput').value) || 0;
+      const totalFee = calculateCurrentFee();
+      const regId = 'LWT-' + Math.floor(1000 + Math.random() * 9000);
+      const modulesText = state.selectedModules.join(', ');
+
+      const record = {
+        id: regId,
+        createdAt: new Date().toLocaleString(),
+        name,
+        whatsapp,
+        district,
+        lmsUser,
+        lmsPass,
+        modules: modulesText,
+        totalFee,
+        paidAmount,
+        paymentVerified: false,
+        paymentMethod,
+        txId,
+        hasScreenshot: Boolean(state.receiptDataUrl),
+        screenshotData: state.receiptDataUrl || '',
+        completedModules: []
+      };
+
+      const btn = document.getElementById('submitFormBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Submitting & Syncing...';
+      }
+
+      state.registrations.unshift(record);
+      saveLocalState();
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record)
+        });
+      } catch (e) {}
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🚀 Submit Registration & Send on WhatsApp';
+      }
+
+      const waMsg =
+        `Assalam-o-Alaikum *Tanveer Amjad*! 👋\n` +
+        `Maine *PESRP LMS Training Support* ke liye registration form submit kar diya hai:\n\n` +
+        `🆔 *ID:* ${regId}\n` +
+        `👤 *Name:* ${name}\n` +
+        `📍 *District:* ${district}\n` +
+        `📱 *WhatsApp:* ${whatsapp}\n` +
+        `🔑 *LMS Username:* ${lmsUser}\n` +
+        `📚 *Modules:* ${modulesText}\n` +
+        `💰 *Advance Paid:* Rs. ${paidAmount} (${paymentMethod} (${txId}))\n\n` +
+        `Payment screenshot attach kar diya gaya hai. Please confirm kar dein.`;
+
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById('confirmedRegId').textContent = regId;
+      document.getElementById('whatsappShareLink').href = waUrl;
+      document.getElementById('registrationForm').classList.add('hidden');
+      document.getElementById('confirmationCard').classList.remove('hidden');
+
+      window.open(waUrl, '_blank');
+    }
+
+    function resetClientForm() {
+      document.getElementById('registrationForm').reset();
+      state.selectedModules = [];
+      state.receiptDataUrl = '';
+      const img = document.getElementById('receiptPreview');
+      if (img) {
+        img.src = '';
+        img.classList.add('hidden');
+      }
+      const paidInp = document.getElementById('paidAmountInput');
+      if (paidInp) delete paidInp.dataset.userEdited;
+      renderModulesGrid();
+      document.getElementById('confirmationCard').classList.add('hidden');
+      document.getElementById('registrationForm').classList.remove('hidden');
+    }
+
+    function unlockAdmin() {
+      const inp = document.getElementById('adminPasswordInput');
+      const entered = (inp ? inp.value : '').trim();
+      if (entered === ADMIN_PASSWORD_EXPECTED) {
+        state.adminUnlocked = true;
+        if (inp) inp.value = '';
+        document.getElementById('adminLockBox').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderAdminDashboard();
+        syncFromCloud(false);
+        showToast('Admin Dashboard Unlocked!');
+      } else {
+        showToast('Incorrect Admin Password!');
+      }
+    }
+
+    function lockAdmin() {
+      state.adminUnlocked = false;
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('adminLockBox').classList.remove('hidden');
+      showToast('Admin Dashboard Locked');
+    }
+
+    function renderAdminDashboard() {
+      const modInp = document.getElementById('adminModuleFee');
+      const pkgInp = document.getElementById('adminPackageFee');
+      if (modInp) modInp.value = state.moduleFee;
+      if (pkgInp) pkgInp.value = state.packageFee;
+      renderAdminPaymentList();
+      renderAdminTeachers();
+    }
+
+    function renderAdminPaymentList() {
+      const list = document.getElementById('adminPaymentList');
+      if (!list) return;
+      list.innerHTML = state.paymentMethods.map((m, idx) => `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border:1px solid var(--slate-200); border-radius:12px; margin-bottom:8px; background:#f8fafc;">
+          <div>
+            <strong>${escapeHtml(m.bankName)}</strong> — ${escapeHtml(m.title)}
+            <div style="font-size:0.8rem; color:var(--slate-600);">${escapeHtml(m.number)}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="mini-btn" onclick="togglePaymentMethod(${idx})">${m.enabled !== false ? 'Active' : 'Disabled'}</button>
+            <button type="button" class="mini-btn danger" onclick="removePaymentMethod(${idx})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function addPaymentAccount() {
+      const bankName = document.getElementById('newBankName').value.trim();
+      const title = document.getElementById('newAccountTitle').value.trim();
+      const number = document.getElementById('newAccountNumber').value.trim();
+      if (!bankName || !title || !number) {
+        showToast('Please enter Bank Name, Account Title & Number.');
+        return;
+      }
+      state.paymentMethods.push({
+        id: 'pm_' + Date.now(),
+        bankName,
+        title,
+        number,
+        enabled: true
+      });
+      document.getElementById('newBankName').value = '';
+      document.getElementById('newAccountTitle').value = '';
+      document.getElementById('newAccountNumber').value = '';
+      saveLocalState();
+      renderAdminPaymentList();
+      renderClientPaymentAccounts();
+      await pushConfigToCloud();
+      showToast('Payment Account Added & Synced!');
+    }
+
+    async function togglePaymentMethod(idx) {
+      if (!state.paymentMethods[idx]) return;
+      state.paymentMethods[idx].enabled = state.paymentMethods[idx].enabled === false;
+      saveLocalState();
+      renderAdminPaymentList();
+      renderClientPaymentAccounts();
+      await pushConfigToCloud();
+    }
+
+    async function removePaymentMethod(idx) {
+      state.paymentMethods.splice(idx, 1);
+      saveLocalState();
+      renderAdminPaymentList();
+      renderClientPaymentAccounts();
+      await pushConfigToCloud();
+      showToast('Payment Account Removed');
+    }
+
+    async function saveLiveSettings() {
+      const modVal = Number(document.getElementById('adminModuleFee').value) || 200;
+      const pkgVal = Number(document.getElementById('adminPackageFee').value) || 700;
+      state.moduleFee = modVal;
+      state.packageFee = pkgVal;
+      saveLocalState();
+      renderModulesGrid();
+      await pushConfigToCloud();
+      showToast('Live Fees Saved & Synced to All Devices!');
+    }
+
+    async function pushConfigToCloud() {
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'updateRates',
+            moduleFee: state.moduleFee,
+            packageFee: state.packageFee,
+            paymentMethods: state.paymentMethods
+          })
+        });
+      } catch (e) {}
+    }
+
+    function renderAdminTeachers() {
+      const container = document.getElementById('adminTeachersContainer');
+      if (!container) return;
+      const query = (document.getElementById('searchTeacherInput')?.value || '').toLowerCase().trim();
+
+      let totalCollected = 0;
+      let totalPending = 0;
+      let completedCount = 0;
+
+      state.registrations.forEach(r => {
+        const fee = Number(r.totalFee) || 0;
+        const paid = Number(r.paidAmount) || 0;
+        const isVerified = r.paymentVerified === true;
+        if (isVerified) {
+          totalCollected += paid;
+          if (fee > paid) totalPending += (fee - paid);
+        } else {
+          totalPending += fee;
+        }
+        const selectedArr = String(r.modules || '').split(',').map(s => s.trim()).filter(Boolean);
+        const doneArr = Array.isArray(r.completedModules) ? r.completedModules : [];
+        if (selectedArr.length > 0 && doneArr.length >= selectedArr.length) completedCount++;
+      });
+
+      document.getElementById('kpiTotalTeachers').textContent = state.registrations.length;
+      document.getElementById('kpiTotalCollected').textContent = 'Rs. ' + totalCollected;
+      document.getElementById('kpiTotalPending').textContent = 'Rs. ' + totalPending;
+      document.getElementById('kpiCompletedCases').textContent = completedCount;
+
+      const filtered = state.registrations.filter(r =>
+        (r.name || '').toLowerCase().includes(query) ||
+        (r.id || '').toLowerCase().includes(query) ||
+        (r.district || '').toLowerCase().includes(query) ||
+        (r.whatsapp || '').toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:var(--slate-500); padding:20px;">No teacher registrations found yet.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const isVerified = r.paymentVerified === true;
+        const balance = isVerified ? Math.max(0, (Number(r.totalFee) || 0) - (Number(r.paidAmount) || 0)) : (Number(r.totalFee) || 0);
+        const selectedArr = String(r.modules || '').split(',').map(s => s.trim()).filter(Boolean);
+        const doneArr = Array.isArray(r.completedModules) ? r.completedModules : [];
+
+        return `
+          <div class="teacher-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <div>
+                <span style="font-size:0.75rem; font-weight:800; color:var(--emerald-700);">${escapeHtml(r.id)}</span>
+                <div style="font-size:1.02rem; font-weight:800;">${escapeHtml(r.name)} (${escapeHtml(r.district)})</div>
+                <div style="font-size:0.78rem; color:var(--slate-600);">📱 ${escapeHtml(displayLocalPhone(r.whatsapp))}</div>
+              </div>
+              <span class="badge-pill ${isVerified && balance === 0 ? 'badge-paid' : 'badge-pending'}">
+                ${!isVerified ? 'Unverified Claim: Rs. ' + r.paidAmount + ' (Pending)' : (balance === 0 ? 'Verified Paid (Rs. ' + r.paidAmount + ')' : 'Verified • Remaining: Rs. ' + balance)}
+              </span>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#f1f5f9; padding:8px 10px; border-radius:11px; margin-bottom:8px; font-size:0.78rem;">
+              <span>🔑 <strong>User:</strong> ${escapeHtml(r.lmsUser)}</span>
+              <button type="button" class="mini-btn" style="padding:4px 8px; font-size:0.72rem;" onclick="copyText('${escapeJsStr(r.lmsUser)}')">Copy User</button>
+              <span style="margin-left:4px;">🔒 <strong>Pass:</strong> ${escapeHtml(r.lmsPass)}</span>
+              <button type="button" class="mini-btn" style="padding:4px 8px; font-size:0.72rem;" onclick="copyText('${escapeJsStr(r.lmsPass)}')">Copy Pass</button>
+            </div>
+
+            <div style="font-size:0.8rem; margin-bottom:8px;">
+              <strong>Modules:</strong> ${escapeHtml(r.modules)} <br/>
+              <strong>Payment Claim:</strong> Rs. ${Number(r.paidAmount) || 0} via ${escapeHtml(r.paymentMethod)} (TID: ${escapeHtml(r.txId)})
+            </div>
+
+            ${r.screenshotData ? `
+              <div class="teacher-receipt-box">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <img src="${escapeHtml(r.screenshotData)}" class="teacher-receipt-thumb" alt="Payment Receipt" onclick="openReceiptModal('${escapeJsStr(r.id)}')" />
+                  <div>
+                    <div style="font-size:0.8rem; font-weight:800; color:var(--emerald-900);">📸 Payment Receipt Attached</div>
+                    <div style="font-size:0.72rem; color:var(--slate-600);">Tap thumbnail or button to inspect full receipt</div>
+                  </div>
+                </div>
+                <button type="button" class="mini-btn emerald" onclick="openReceiptModal('${escapeJsStr(r.id)}')">🔍 View Payment Screenshot</button>
+              </div>
+            ` : `
+              <div style="font-size:0.75rem; color:var(--slate-500); background:#f8fafc; border:1px dashed var(--slate-300); border-radius:10px; padding:7px 10px; margin-bottom:10px;">
+                ⚠️ No screenshot image stored in cloud for this entry (check WhatsApp receipt).
+              </div>
+            `}
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+              ${selectedArr.map(mod => {
+                const isDone = doneArr.includes(mod);
+                return `<button type="button" class="mini-btn ${isDone ? 'emerald' : ''}" onclick="toggleTeacherModule('${escapeJsStr(r.id)}', '${escapeJsStr(mod)}')">${isDone ? '✓ ' : ''}${escapeHtml(mod)}</button>`;
+              }).join('')}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              ${!isVerified ? `<button type="button" class="mini-btn emerald" onclick="verifyTeacherPayment('${escapeJsStr(r.id)}')">✓ Verify & Add to Total</button>` : (balance > 0 ? `<button type="button" class="mini-btn emerald" onclick="markTeacherPaid('${escapeJsStr(r.id)}')">✓ Mark Remaining Paid</button>` : '')}
+              <a class="mini-btn" style="text-decoration:none;" target="_blank" rel="noopener" href="https://wa.me/${formatPhoneForWa(r.whatsapp)}?text=${encodeURIComponent('Assalam-o-Alaikum ' + r.name + '! Your PESRP LMS Training (' + r.id + ') progress update: ' + doneArr.length + '/' + selectedArr.length + ' modules completed. Regards, Tanveer Amjad')}">💬 WhatsApp Teacher</a>
+              <button type="button" id="delBtn_${escapeHtml(r.id)}" class="mini-btn danger" onclick="requestDeleteTeacher('${escapeJsStr(r.id)}')">🗑️ Delete</button>
+              <span id="delConfirm_${escapeHtml(r.id)}" class="hidden" style="display:inline-flex; gap:4px; align-items:center;">
+                <button type="button" class="mini-btn danger" style="background:#dc2626; color:#fff;" onclick="confirmDeleteTeacher('${escapeJsStr(r.id)}')">Confirm Delete</button>
+                <button type="button" class="mini-btn" onclick="cancelDeleteTeacher('${escapeJsStr(r.id)}')">Cancel</button>
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function requestDeleteTeacher(regId) {
+      const btn = document.getElementById('delBtn_' + regId);
+      const confirmBox = document.getElementById('delConfirm_' + regId);
+      if (btn) btn.classList.add('hidden');
+      if (confirmBox) confirmBox.classList.remove('hidden');
+    }
+
+    function cancelDeleteTeacher(regId) {
+      const btn = document.getElementById('delBtn_' + regId);
+      const confirmBox = document.getElementById('delConfirm_' + regId);
+      if (confirmBox) confirmBox.classList.add('hidden');
+      if (btn) btn.classList.remove('hidden');
+    }
+
+    async function confirmDeleteTeacher(regId) {
+      if (!state.deletedIds.includes(regId)) {
+        state.deletedIds.push(regId);
+      }
+      state.registrations = state.registrations.filter(r => r.id !== regId);
+      saveLocalState();
+      renderAdminTeachers();
+      showToast('Teacher Deleted: ' + regId);
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'deleteRegistration',
+            id: regId
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function toggleTeacherModule(regId, modName) {
+      const rec = state.registrations.find(r => r.id === regId);
+      if (!rec) return;
+      if (!Array.isArray(rec.completedModules)) rec.completedModules = [];
+      const idx = rec.completedModules.indexOf(modName);
+      if (idx > -1) {
+        rec.completedModules.splice(idx, 1);
+      } else {
+        rec.completedModules.push(modName);
+      }
+      saveLocalState();
+      renderAdminTeachers();
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'updateRegistrationStatus',
+            id: rec.id,
+            paidAmount: rec.paidAmount,
+            paymentVerified: rec.paymentVerified === true,
+            completedModules: rec.completedModules
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function verifyTeacherPayment(regId) {
+      const rec = state.registrations.find(r => r.id === regId);
+      if (!rec) return;
+      rec.paymentVerified = true;
+      saveLocalState();
+      renderAdminTeachers();
+      showToast('Payment Verified & Added to Total Collected!');
+
+      const confirmWaMsg =
+        `Assalam-o-Alaikum *${rec.name}*! 👋\n\n` +
+        `Aap ki *PESRP LMS Training Support* ki payment verify aur confirm ho gayi hai ✅\n\n` +
+        `🆔 *Registration ID:* ${rec.id}\n` +
+        `📚 *Selected Modules:* ${rec.modules}\n` +
+        `💰 *Verified Amount:* Rs. ${rec.paidAmount} (${rec.paymentMethod} - TID: ${rec.txId})\n\n` +
+        `Aap ke LMS modules par kaam shuru kar diya gaya hai. Mukammal hone par certificate WhatsApp par bhej diya jayega.\n\n` +
+        `Regards,\n*Tanveer Amjad*`;
+
+      const waConfirmUrl = `https://wa.me/${formatPhoneForWa(rec.whatsapp)}?text=${encodeURIComponent(confirmWaMsg)}`;
+      window.open(waConfirmUrl, '_blank');
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'updateRegistrationStatus',
+            id: rec.id,
+            paidAmount: rec.paidAmount,
+            paymentVerified: true,
+            completedModules: rec.completedModules || []
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function markTeacherPaid(regId) {
+      const rec = state.registrations.find(r => r.id === regId);
+      if (!rec) return;
+      rec.paymentVerified = true;
+      rec.paidAmount = Number(rec.totalFee) || rec.paidAmount;
+      saveLocalState();
+      renderAdminTeachers();
+      showToast('Marked Full Paid for ' + rec.name);
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'updateRegistrationStatus',
+            id: rec.id,
+            paidAmount: rec.paidAmount,
+            paymentVerified: true,
+            completedModules: rec.completedModules || []
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function syncFromCloud(showNotification) {
+      const statusEl = document.getElementById('syncStatusText');
+      try {
+        if (statusEl) statusEl.textContent = 'Syncing...';
+        const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + Date.now());
+        const data = await res.json();
+        if (data && data.status === 'ok') {
+          if (data.moduleFee) state.moduleFee = Number(data.moduleFee);
+          if (data.packageFee) state.packageFee = Number(data.packageFee);
+          if (Array.isArray(data.paymentMethods) && data.paymentMethods.length > 0) {
+            state.paymentMethods = data.paymentMethods;
+          }
+          if (Array.isArray(data.registrations)) {
+            const localMap = {};
+            state.registrations.forEach(item => { localMap[item.id] = item; });
+            state.registrations = data.registrations
+              .filter(r => !state.deletedIds.includes(r.id))
+              .map(r => {
+                const prev = localMap[r.id];
+                const verified = r.paymentVerified === true || (prev && prev.paymentVerified === true);
+                const cleanWa = displayLocalPhone(r.whatsapp || (prev && prev.whatsapp) || '');
+                const shot = r.screenshotData || (prev && prev.screenshotData) || '';
+                return Object.assign({}, r, {
+                  whatsapp: cleanWa,
+                  paymentVerified: verified,
+                  screenshotData: shot
+                });
+              });
+          }
+          saveLocalState();
+          renderClientPaymentAccounts();
+          renderModulesGrid();
+          if (state.adminUnlocked) renderAdminDashboard();
+          if (statusEl) statusEl.textContent = 'Live Sync Active';
+          if (showNotification) showToast('Synced with Google Sheet!');
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = 'Offline / Cached Mode';
+      }
+    }
+
+    function exportCsv() {
+      const headers = ['ID', 'Timestamp', 'Name', 'WhatsApp', 'District', 'LMS User', 'LMS Pass', 'Modules', 'Total Fee', 'Paid', 'Verified', 'Method', 'TID'];
+      const rows = state.registrations.map(r => [
+        r.id, r.createdAt, r.name, displayLocalPhone(r.whatsapp), r.district, r.lmsUser, r.lmsPass,
+        r.modules, r.totalFee, r.paidAmount, r.paymentVerified ? 'Yes' : 'Pending', r.paymentMethod, r.txId
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'PESRP_LMS_Registrations.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function displayLocalPhone(phone) {
+      let digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('92') && digits.length === 12) {
+        return '0' + digits.slice(2);
+      }
+      if (digits.length === 10 && digits.startsWith('3')) {
+        return '0' + digits;
+      }
+      return digits;
+    }
+
+    function formatPhoneForWa(phone) {
+      let digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0092')) digits = digits.slice(2);
+      if (digits.startsWith('0') && digits.length === 11) {
+        return '92' + digits.slice(1);
+      }
+      if (digits.length === 10 && digits.startsWith('3')) {
+        return '92' + digits;
+      }
+      return digits;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJsStr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function closeImportantNotice() {
+      const modal = document.getElementById('importantNoticeModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openReceiptModal(regId) {
+      const rec = state.registrations.find(r => r.id === regId);
+      if (!rec || !rec.screenshotData) {
+        showToast('Payment screenshot not available for this record.');
+        return;
+      }
+      const titleEl = document.getElementById('receiptViewerTitle');
+      const imgEl = document.getElementById('receiptViewerImg');
+      const modalEl = document.getElementById('receiptViewerModal');
+      if (titleEl) titleEl.textContent = `Payment Receipt — ${rec.name} (${rec.id})`;
+      if (imgEl) imgEl.src = rec.screenshotData;
+      if (modalEl) modalEl.classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      const modalEl = document.getElementById('receiptViewerModal');
+      if (modalEl) modalEl.classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      renderClientPaymentAccounts();
+      renderModulesGrid();
+      const paidInp = document.getElementById('paidAmountInput');
+      if (paidInp) {
+        paidInp.addEventListener('input', () => { paidInp.dataset.userEdited = '1'; });
+      }
+      syncFromCloud(false);
+    });
+  </script>
+</body>
+</html>
